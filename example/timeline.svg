@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="600" viewBox="0 0 1120 600" role="img">
+<title>Recovery after an interrupted slot</title>
+<desc>Two overdue slots run at 09:32. Replaying that timestamp adds no records.</desc>
+<rect width="1120" height="600" rx="18" fill="#f1f6f5"/>
+<rect width="1120" height="114" rx="18" fill="#10343d"/>
+<rect y="90" width="1120" height="24" fill="#10343d"/>
+<text x="42" y="38" font-size="15" font-weight="700" font-family="Arial,sans-serif" fill="#ace4d6">PERSISTENT JOB SCHEDULER     /     FICTIONAL FEED     /     UTC</text>
+<text x="42" y="85" font-size="34" font-weight="700" font-family="Arial,sans-serif" fill="#ffffff">Two overdue slots, one restart</text>
+<text x="851" y="80" font-size="24" font-weight="700" font-family="Arial,sans-serif" fill="#f5ce74">5 unique items</text>
+<text x="46" y="157" font-size="15" font-weight="700" font-family="Arial,sans-serif" fill="#506875">ACTUAL</text>
+<text x="195" y="157" font-size="15" font-weight="700" font-family="Arial,sans-serif" fill="#506875">ACTION</text>
+<text x="390" y="157" font-size="15" font-weight="700" font-family="Arial,sans-serif" fill="#506875">DUE</text>
+<text x="535" y="157" font-size="15" font-weight="700" font-family="Arial,sans-serif" fill="#506875">NEW</text>
+<text x="670" y="157" font-size="15" font-weight="700" font-family="Arial,sans-serif" fill="#506875">SKIP</text>
+<text x="820" y="157" font-size="15" font-weight="700" font-family="Arial,sans-serif" fill="#506875">SAVED</text>
+<text x="955" y="157" font-size="15" font-weight="700" font-family="Arial,sans-serif" fill="#506875">NEXT DUE</text>
+<rect x="24" y="177" width="1072" height="52" rx="8" fill="white"/>
+<text x="46" y="211" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">09:00</text>
+<text x="195" y="211" font-size="19" font-weight="700" font-family="Arial,sans-serif" fill="#142e3a">First run</text>
+<text x="390" y="211" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">09:00</text>
+<text x="535" y="211" font-size="19" font-weight="700" font-family="Arial,sans-serif" fill="#142e3a">A, B</text>
+<text x="670" y="211" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">—</text>
+<text x="820" y="211" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">2</text>
+<text x="955" y="211" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">09:15</text>
+<rect x="24" y="235" width="1072" height="52" rx="8" fill="#f9e5d8"/>
+<text x="46" y="269" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#9b3e21">09:15</text>
+<text x="195" y="269" font-size="19" font-weight="700" font-family="Arial,sans-serif" fill="#9b3e21">Interrupted</text>
+<text x="390" y="269" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#9b3e21">09:15</text>
+<text x="535" y="269" font-size="19" font-weight="700" font-family="Arial,sans-serif" fill="#9b3e21">Rolled back</text>
+<text x="670" y="269" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#9b3e21">—</text>
+<text x="820" y="269" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#9b3e21">2</text>
+<text x="955" y="269" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#9b3e21">09:15</text>
+<rect x="24" y="293" width="1072" height="52" rx="8" fill="#d8eee7"/>
+<text x="46" y="327" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#066354">09:32</text>
+<text x="195" y="327" font-size="19" font-weight="700" font-family="Arial,sans-serif" fill="#066354">Catch-up</text>
+<text x="390" y="327" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#066354">09:15</text>
+<text x="535" y="327" font-size="19" font-weight="700" font-family="Arial,sans-serif" fill="#066354">C</text>
+<text x="670" y="327" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#066354">B</text>
+<text x="820" y="327" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#066354">3</text>
+<text x="955" y="327" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#066354">09:30</text>
+<rect x="24" y="351" width="1072" height="52" rx="8" fill="#d8eee7"/>
+<text x="46" y="385" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#066354">09:32</text>
+<text x="195" y="385" font-size="19" font-weight="700" font-family="Arial,sans-serif" fill="#066354">Catch-up</text>
+<text x="390" y="385" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#066354">09:30</text>
+<text x="535" y="385" font-size="19" font-weight="700" font-family="Arial,sans-serif" fill="#066354">D</text>
+<text x="670" y="385" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#066354">C</text>
+<text x="820" y="385" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#066354">4</text>
+<text x="955" y="385" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#066354">09:45</text>
+<rect x="24" y="409" width="1072" height="52" rx="8" fill="white"/>
+<text x="46" y="443" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">09:32</text>
+<text x="195" y="443" font-size="19" font-weight="700" font-family="Arial,sans-serif" fill="#142e3a">Replay</text>
+<text x="390" y="443" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">None</text>
+<text x="535" y="443" font-size="19" font-weight="700" font-family="Arial,sans-serif" fill="#142e3a">0</text>
+<text x="670" y="443" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">—</text>
+<text x="820" y="443" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">4</text>
+<text x="955" y="443" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">09:45</text>
+<rect x="24" y="467" width="1072" height="52" rx="8" fill="white"/>
+<text x="46" y="501" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">09:45</text>
+<text x="195" y="501" font-size="19" font-weight="700" font-family="Arial,sans-serif" fill="#142e3a">Next slot</text>
+<text x="390" y="501" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">09:45</text>
+<text x="535" y="501" font-size="19" font-weight="700" font-family="Arial,sans-serif" fill="#142e3a">E</text>
+<text x="670" y="501" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">B, D</text>
+<text x="820" y="501" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">5</text>
+<text x="955" y="501" font-size="19" font-weight="400" font-family="Arial,sans-serif" fill="#142e3a">10:00</text>
+<text x="44" y="564" font-size="20" font-weight="600" font-family="Arial,sans-serif" fill="#142e3a">A slot advances only when its items and receipt commit together.</text>
+</svg>

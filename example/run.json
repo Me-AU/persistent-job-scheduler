@@ -1,0 +1,175 @@
+{
+  "snapshots": {
+    "540": [
+      "A",
+      "B"
+    ],
+    "555": [
+      "B",
+      "C"
+    ],
+    "570": [
+      "C",
+      "D"
+    ],
+    "585": [
+      "B",
+      "D",
+      "E"
+    ]
+  },
+  "events": [
+    {
+      "action": "First run",
+      "now": 540,
+      "saved": [
+        "A",
+        "B"
+      ],
+      "due": 555,
+      "receipts": [
+        {
+          "due": 540,
+          "actual": 540,
+          "added": [
+            "A",
+            "B"
+          ],
+          "skipped": []
+        }
+      ]
+    },
+    {
+      "action": "Interrupted",
+      "now": 555,
+      "saved": [
+        "A",
+        "B"
+      ],
+      "due": 555,
+      "receipts": []
+    },
+    {
+      "action": "Catch-up",
+      "now": 572,
+      "saved": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "due": 585,
+      "receipts": [
+        {
+          "due": 555,
+          "actual": 572,
+          "added": [
+            "C"
+          ],
+          "skipped": [
+            "B"
+          ]
+        },
+        {
+          "due": 570,
+          "actual": 572,
+          "added": [
+            "D"
+          ],
+          "skipped": [
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "Replay",
+      "now": 572,
+      "saved": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "due": 585,
+      "receipts": []
+    },
+    {
+      "action": "Next slot",
+      "now": 585,
+      "saved": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "due": 600,
+      "receipts": [
+        {
+          "due": 585,
+          "actual": 585,
+          "added": [
+            "E"
+          ],
+          "skipped": [
+            "B",
+            "D"
+          ]
+        }
+      ]
+    }
+  ],
+  "final": {
+    "next_due": 600,
+    "items": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "receipts": [
+      {
+        "due": 540,
+        "actual": 540,
+        "added": [
+          "A",
+          "B"
+        ],
+        "skipped": []
+      },
+      {
+        "due": 555,
+        "actual": 572,
+        "added": [
+          "C"
+        ],
+        "skipped": [
+          "B"
+        ]
+      },
+      {
+        "due": 570,
+        "actual": 572,
+        "added": [
+          "D"
+        ],
+        "skipped": [
+          "C"
+        ]
+      },
+      {
+        "due": 585,
+        "actual": 585,
+        "added": [
+          "E"
+        ],
+        "skipped": [
+          "B",
+          "D"
+        ]
+      }
+    ]
+  }
+}
