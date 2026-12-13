@@ -1,6 +1,8 @@
 # Persistent Job Scheduler
 
-A 15-minute collection job stops just after writing an item at 09:15. When it restarts at 09:32, two time slots have come due. Which snapshots need processing? Which items have already been saved?
+I designed a recurring collection workflow around two decisions. Which scheduled runs are due? Which items have we already saved? One timestamp cannot answer both when consecutive snapshots overlap.
+
+A 15-minute collection job stops just after writing an item at 09:15. When it restarts at 09:32, two time slots have come due. The recovery needs to handle both without saving the same item twice.
 
 This Python and SQLite example keeps those decisions separate. **The schedule remembers when to run. The item table remembers what was saved.** The caller supplies the clock and each slot’s fictional feed, so you can replay a missed run without waiting for the next interval.
 
@@ -45,6 +47,6 @@ This trades a longer lock for a small failure boundary. The snapshot function sh
 
 ## Context
 
-I worked on the scheduling, persistence and recovery of a recurring collection system. This independent example explores those decisions without live accounts, integrations or private records. To see a different failure boundary, [Batch Recovery](https://github.com/Me-AU/batch-recovery-demo) resumes an interrupted batch from committed records.
+This independent example explores those decisions without live accounts, integrations or private records. To see a different failure boundary, [Batch Recovery](https://github.com/Me-AU/batch-recovery-demo) resumes an interrupted batch from committed records.
 
 [Scheduling case study](https://github.com/Me-AU/engineering-case-studies/blob/main/cases/scheduled-collection.md) · [Syed Ahsan Ullah Tanweer](https://github.com/Me-AU)
