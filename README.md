@@ -1,14 +1,16 @@
 # Persistent Job Scheduler
 
-I built a monitor that scheduled searches, filtered opportunities and prepared notifications. After an outage, it needed to catch up on missed searches without alerting the user twice about the same listing.
+At 09:32 two searches are overdue. The first returns B and C. The second returns C and D. B is already on file. Which listings should the monitor save?
 
-This Python and SQLite replay shows the recovery. Two overdue searches add C and D. Replaying both searches immediately adds nothing.
+I built an opportunity monitor that scheduled searches, filtered listings, stored results and prepared notifications. A missed search could cost someone an opportunity. Overlapping results could bring the same listing back twice.
+
+This independent Python and SQLite simulation isolates the scheduler and local item history. With a simulated clock and fictional feeds, it saves **C and D once each**. Running it again at 09:32 adds nothing. This replay covers local storage only. It sends no notifications.
 
 [![Python tests](https://github.com/Me-AU/persistent-job-scheduler/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/persistent-job-scheduler/actions/workflows/tests.yml)
 
 In the example, the process stops during the 09:15 write. When it restarts at 09:32, it has to recover both the interrupted search and the 09:30 search.
 
-The schedule tracks due runs. The item table tracks saved listings. You supply the clock and the fictional feeds, so you can replay a missed run without waiting for the next interval.
+The schedule records which searches are due. The item table records which listings have already appeared. Saving both in one transaction keeps a crash from advancing the schedule past an unsaved listing.
 
 ![The failed 09:15 slot rolls back. Both the 09:15 and 09:30 snapshots run at 09:32, adding C and D. An immediate replay adds nothing.](example/timeline.svg)
 
