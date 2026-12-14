@@ -1,6 +1,6 @@
 # Persistent Job Scheduler
 
-I designed a recurring collection workflow around two decisions. Which scheduled runs are due? Which items have we already saved? One timestamp cannot answer both when consecutive snapshots overlap.
+I built a recurring opportunity monitor that collected listings, filtered them and prepared notifications. I worked on the schedule, item history and recovery logic together. After an interruption, the schedule could tell me which runs I’d missed. It couldn’t tell me which items I’d already saved.
 
 A 15-minute collection job stops just after writing an item at 09:15. When it restarts at 09:32, two time slots have come due. The recovery needs to handle both without saving the same item twice.
 
