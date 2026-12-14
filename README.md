@@ -1,14 +1,14 @@
 # Persistent Job Scheduler
 
-At 09:32, two searches are overdue. If both find the same listing, how many alerts should the user get?
+I built a monitor that scheduled searches, filtered opportunities and prepared notifications. After an outage, it needed to catch up on missed searches without alerting the user twice about the same listing.
 
-I built an opportunity monitor that collected and filtered listings, scheduled searches and prepared notifications. To recover after an interruption, I needed a way to catch up on missed searches without counting a listing twice.
+This Python and SQLite replay shows the recovery. Two overdue searches add C and D. Replaying both searches immediately adds nothing.
 
 [![Python tests](https://github.com/Me-AU/persistent-job-scheduler/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/persistent-job-scheduler/actions/workflows/tests.yml)
 
-A 15-minute collection job stops just after writing an item at 09:15. When it restarts at 09:32, two time slots have come due. The recovery needs to handle both without saving the same item twice.
+In the example, the process stops during the 09:15 write. When it restarts at 09:32, it has to recover both the interrupted search and the 09:30 search.
 
-This Python and SQLite example keeps those decisions separate. **The schedule remembers when to run. The item table remembers what was saved.** The caller supplies the clock and each slot’s fictional feed, so you can replay a missed run without waiting for the next interval.
+The schedule tracks due runs. The item table tracks saved listings. You supply the clock and the fictional feeds, so you can replay a missed run without waiting for the next interval.
 
 ![The failed 09:15 slot rolls back. Both the 09:15 and 09:30 snapshots run at 09:32, adding C and D. An immediate replay adds nothing.](example/timeline.svg)
 
