@@ -1,10 +1,10 @@
 # Persistent Job Scheduler
 
-At 09:32 two searches are overdue. The first returns B and C. The second returns C and D. B is already on file. Which listings should the monitor save?
+I built an opportunity monitor that scheduled recurring searches, filtered listings and prepared notifications. Recovering after downtime meant answering two questions independently. Which searches were due? Which results had we already saved?
 
-I built an opportunity monitor that scheduled searches, filtered listings, stored results and prepared notifications. A missed search could cost someone an opportunity. Overlapping results could bring the same listing back twice.
+In this public example, I save the results and advance the schedule in one SQLite transaction. At 09:32 two searches are overdue. The first returns B and C. The second returns C and D. B is already on file.
 
-This independent Python and SQLite simulation isolates the scheduler and local item history. With a simulated clock and fictional feeds, it saves **C and D once each**. Running it again at 09:32 adds nothing. This replay covers local storage only. It sends no notifications.
+With a simulated clock and fictional feeds, the Python scheduler saves **C and D once each**. Running it again at 09:32 adds nothing. This replay covers local storage only. It sends no notifications.
 
 [![Python tests](https://github.com/Me-AU/persistent-job-scheduler/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/persistent-job-scheduler/actions/workflows/tests.yml)
 
