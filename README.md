@@ -1,6 +1,10 @@
 # Persistent Job Scheduler
 
-I built a recurring opportunity monitor that collected listings, filtered them and prepared notifications. I worked on the schedule, item history and recovery logic together. After an interruption, the schedule could tell me which runs I’d missed. It couldn’t tell me which items I’d already saved.
+At 09:32, two searches are overdue. If both find the same listing, how many alerts should the user get?
+
+I built an opportunity monitor that collected and filtered listings, scheduled searches and prepared notifications. To recover after an interruption, I needed a way to catch up on missed searches without counting a listing twice.
+
+[![Python tests](https://github.com/Me-AU/persistent-job-scheduler/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/persistent-job-scheduler/actions/workflows/tests.yml)
 
 A 15-minute collection job stops just after writing an item at 09:15. When it restarts at 09:32, two time slots have come due. The recovery needs to handle both without saving the same item twice.
 
