@@ -1,8 +1,8 @@
 # Persistent Job Scheduler
 
-I built an opportunity monitor that scheduled recurring searches, filtered listings and prepared notifications. Recovering after downtime meant answering two questions independently. Which searches were due? Which results had we already saved?
+A missed search and a repeated alert are different failures. For an opportunity monitor, I scheduled searches, filtered listings and prepared alerts. I kept two histories. The schedule says which searches are due. The saved IDs say which results are new.
 
-In this public example, I save the results and advance the schedule in one SQLite transaction. At 09:32 two searches are overdue. The first returns B and C. The second returns C and D. B is already on file.
+This standalone example commits the new IDs, receipt and next due time together. If the transaction rolls back, the search stays due. At 09:32 two searches are overdue. The first returns B and C. The second returns C and D. B is already on file.
 
 With a simulated clock and fictional feeds, the Python scheduler saves **C and D once each**. Running it again at 09:32 adds nothing. This replay covers local storage only. It sends no notifications.
 
