@@ -1,16 +1,14 @@
 # Persistent Job Scheduler
 
-A missed search and a repeated alert are different failures. For an opportunity monitor, I scheduled searches, filtered listings and prepared alerts. I kept two histories. The schedule says which searches are due. The saved IDs say which results are new.
+A search worker stops halfway through a write. By the time it restarts, another search is overdue and both searches return the same listing. Which work should run again?
 
-This standalone example commits the new IDs, receipt and next due time together. If the transaction rolls back, the search stays due. At 09:32 two searches are overdue. The first returns B and C. The second returns C and D. B is already on file.
+For an opportunity monitor, I kept two histories. The schedule tracks which searches are due. The saved IDs track which listings have already appeared. In this standalone Python example I commit the new IDs, receipt and next due time in one SQLite transaction.
 
-With a simulated clock and fictional feeds, the Python scheduler saves **C and D once each**. Running it again at 09:32 adds nothing. This replay covers local storage only. It sends no notifications.
+**Try the 09:32 restart.** One overdue search returns B and C. The other returns C and D. With B already on file, the scheduler saves **C and D once each**. Replaying the same minute adds nothing.
 
 [![Python tests](https://github.com/Me-AU/persistent-job-scheduler/actions/workflows/tests.yml/badge.svg)](https://github.com/Me-AU/persistent-job-scheduler/actions/workflows/tests.yml)
 
-In the example, the process stops during the 09:15 write. When it restarts at 09:32, it has to recover both the interrupted search and the 09:30 search.
-
-The schedule records which searches are due. The item table records which listings have already appeared. Saving both in one transaction keeps a crash from advancing the schedule past an unsaved listing.
+The clock and feeds are simulated. A write at 09:15 rolls back, leaving that search due alongside the 09:30 search. This example tests local recovery only. It sends no notifications.
 
 ![The failed 09:15 slot rolls back. Both the 09:15 and 09:30 snapshots run at 09:32, adding C and D. An immediate replay adds nothing.](example/timeline.svg)
 
