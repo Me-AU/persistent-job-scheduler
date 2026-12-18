@@ -1,8 +1,8 @@
 # Persistent Job Scheduler
 
-A search worker stops halfway through a write. By the time it restarts, another search is overdue and both searches return the same listing. Which work should run again?
+A freelance opportunity monitor misses two scheduled searches. Skipping straight to the next search can lose a listing. Replaying both can surface the same opportunity twice.
 
-For an opportunity monitor, I kept two histories. The schedule tracks which searches are due. The saved IDs track which listings have already appeared. In this standalone Python example I commit the new IDs, receipt and next due time in one SQLite transaction.
+I tracked scheduled searches separately from the listing IDs my monitor had seen. This standalone Python example shows how to keep those histories consistent after a crash. A single SQLite transaction saves new IDs, records the completed search and advances its next due time.
 
 **Try the 09:32 restart.** One overdue search returns B and C. The other returns C and D. With B already on file, the scheduler saves **C and D once each**. Replaying the same minute adds nothing.
 
