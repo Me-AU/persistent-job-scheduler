@@ -1,10 +1,8 @@
-# Recovering missed searches without duplicating listings
+# Persistent Job Scheduler
 
-<a name="persistent-job-scheduler"></a>
+A freelance opportunity monitor misses two scheduled searches. Skipping straight to the next search can lose a listing. Replaying both can surface the same opportunity twice.
 
-Two overdue searches can return the same freelance opportunity. Both searches need to finish, but the listing should appear only once. In my opportunity monitor, I tracked scheduled runs separately from the listings already seen.
-
-This independent Python example puts the new listing IDs, the completed search and the next due time into one SQLite transaction. A crash before commit leaves the search due for another attempt.
+I tracked scheduled searches separately from the listing IDs my monitor had seen. This standalone Python example shows how to keep those histories consistent after a crash. A single SQLite transaction saves new IDs, records the completed search and advances its next due time.
 
 **Try the 09:32 restart.** One overdue search returns B and C. The other returns C and D. With B already on file, the scheduler saves **C and D once each**. Replaying the same minute adds nothing.
 
